@@ -5,6 +5,7 @@ This document describes the complete git-tag-based semversioning and release sys
 ## Overview
 
 The release system provides:
+
 - ✅ **Git-tag-based semversioning** using setuptools-scm
 - ✅ **Comprehensive test suite** with unit and integration tests
 - ✅ **Convenient build and release scripts** for local development
@@ -20,11 +21,13 @@ The release system provides:
 **Technology**: setuptools-scm
 
 **Configuration**:
+
 - `pyproject.toml`: Configures setuptools-scm
 - `src/vid2captionsai/_version.py`: Auto-generated version file
 - `src/vid2captionsai/__init__.py`: Version import logic
 
 **How it works**:
+
 - Tagged commits use the tag as version (e.g., `v1.2.3` → `1.2.3`)
 - Between tags: development version (e.g., `1.2.3.dev5+g1234567`)
 - Dirty working tree: appends `.dirty` to version
@@ -34,6 +37,7 @@ The release system provides:
 **Location**: `tests/`
 
 **Test Files**:
+
 - `test_vid2captionsai.py`: Core functionality tests with mocking
 - `test_integration.py`: Integration tests for CLI and package
 - `test_release_system.py`: Release system verification
@@ -45,6 +49,7 @@ The release system provides:
 **Location**: `scripts/`
 
 **Scripts**:
+
 - `dev-setup.sh`: Set up development environment
 - `test.sh`: Run complete test suite with coverage
 - `build.sh`: Build Python packages
@@ -57,21 +62,24 @@ The release system provides:
 **Location**: `.github/workflows/ci.yml`
 
 **Workflow Jobs**:
+
 1. **test**: Multi-platform testing (Ubuntu, Windows, macOS) with Python 3.10, 3.11, 3.12
-2. **build**: Build Python packages
-3. **build-binaries**: Create standalone executables using PyInstaller
-4. **release**: Create GitHub release with artifacts (triggered by git tags)
-5. **publish-pypi**: Publish to PyPI (triggered by git tags)
+1. **build**: Build Python packages
+1. **build-binaries**: Create standalone executables using PyInstaller
+1. **release**: Create GitHub release with artifacts (triggered by git tags)
+1. **publish-pypi**: Publish to PyPI (triggered by git tags)
 
 ### 5. Binary Generation
 
 **Technology**: PyInstaller
 
 **Configuration**:
+
 - `vid2captionsai.spec`: PyInstaller specification file
 - GitHub Actions build matrix for cross-platform compilation
 
 **Outputs**:
+
 - `vid2captionsai-linux-x64`: Linux executable
 - `vid2captionsai-windows-x64.exe`: Windows executable
 - `vid2captionsai-macos-x64`: macOS executable
@@ -108,9 +116,10 @@ make release VERSION=1.2.3
 ```
 
 **What happens**:
+
 1. Tests are run locally
-2. Git tag `v1.2.3` is created and pushed
-3. GitHub Actions automatically:
+1. Git tag `v1.2.3` is created and pushed
+1. GitHub Actions automatically:
    - Runs tests on all platforms
    - Builds Python packages
    - Creates binaries for Linux, Windows, macOS
@@ -122,6 +131,7 @@ make release VERSION=1.2.3
 Users can install via:
 
 1. **Pre-built binaries** (recommended):
+
    ```bash
    # Download from GitHub releases
    wget https://github.com/twardoch/vid2captionsai/releases/latest/download/vid2captionsai-linux-x64
@@ -129,12 +139,14 @@ Users can install via:
    ./vid2captionsai-linux-x64 --help
    ```
 
-2. **PyPI**:
+1. **PyPI**:
+
    ```bash
    pip install vid2captionsai
    ```
 
-3. **From source**:
+1. **From source**:
+
    ```bash
    git clone https://github.com/twardoch/vid2captionsai.git
    cd vid2captionsai
@@ -144,11 +156,13 @@ Users can install via:
 ## Testing the System
 
 Run the comprehensive test:
+
 ```bash
 python3 test_release_system.py
 ```
 
 This validates:
+
 - Git versioning
 - Project structure
 - Script permissions
@@ -166,9 +180,9 @@ This validates:
 ### Common Issues
 
 1. **Release script fails**: Ensure working directory is clean and tests pass
-2. **GitHub Actions fail**: Check secrets (PYPI_TOKEN) and permissions
-3. **Binary build fails**: Verify PyInstaller spec file and dependencies
-4. **Version not detected**: Ensure git tags are properly formatted (vX.Y.Z)
+1. **GitHub Actions fail**: Check secrets (PYPI_TOKEN) and permissions
+1. **Binary build fails**: Verify PyInstaller spec file and dependencies
+1. **Version not detected**: Ensure git tags are properly formatted (vX.Y.Z)
 
 ### Debug Commands
 
@@ -192,6 +206,7 @@ pyinstaller vid2captionsai.spec
 ## Future Enhancements
 
 Potential improvements:
+
 - Code signing for binaries
 - ARM64 builds for Apple Silicon
 - Linux packages (deb, rpm)

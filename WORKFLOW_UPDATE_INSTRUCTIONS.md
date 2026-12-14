@@ -10,7 +10,7 @@ The automated system cannot modify workflow files due to security restrictions. 
 
 Replace the contents of `.github/workflows/ci.yml` with the following:
 
-```yaml
+````yaml
 name: CI/CD Pipeline
 
 on:
@@ -267,22 +267,22 @@ jobs:
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
         password: ${{ secrets.PYPI_TOKEN }}
-```
+````
 
 ## Key Features Added
 
 1. **Multi-platform testing**: Ubuntu, Windows, macOS
-2. **Python version matrix**: 3.10, 3.11, 3.12
-3. **Comprehensive testing**: Linting, unit tests, coverage, CLI tests
-4. **Binary building**: PyInstaller for cross-platform executables
-5. **Automated releases**: GitHub releases with artifacts on git tags
-6. **PyPI publishing**: Automatic package publishing on tags
+1. **Python version matrix**: 3.10, 3.11, 3.12
+1. **Comprehensive testing**: Linting, unit tests, coverage, CLI tests
+1. **Binary building**: PyInstaller for cross-platform executables
+1. **Automated releases**: GitHub releases with artifacts on git tags
+1. **PyPI publishing**: Automatic package publishing on tags
 
 ## Next Steps
 
 1. Manually update `.github/workflows/ci.yml` with the content above
-2. Commit the workflow file changes
-3. The release system will be fully operational
+1. Commit the workflow file changes
+1. The release system will be fully operational
 
 ## Testing the System
 

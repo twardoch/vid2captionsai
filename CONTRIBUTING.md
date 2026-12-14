@@ -13,12 +13,14 @@ Thank you for your interest in contributing to vid2captionsai! This document pro
 ### Quick Setup
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/twardoch/vid2captionsai.git
    cd vid2captionsai
    ```
 
-2. Set up the development environment:
+1. Set up the development environment:
+
    ```bash
    ./scripts/dev-setup.sh
    # or
@@ -26,6 +28,7 @@ Thank you for your interest in contributing to vid2captionsai! This document pro
    ```
 
 This will:
+
 - Install the package in development mode
 - Install all development dependencies
 - Set up pre-commit hooks
@@ -70,6 +73,7 @@ We use several tools to maintain code quality:
 - **pre-commit**: For running checks before commits
 
 Format your code:
+
 ```bash
 make format
 ```
@@ -77,6 +81,7 @@ make format
 ### Testing
 
 Write tests for new features and bug fixes. Tests should:
+
 - Use Python's unittest framework
 - Mock external dependencies (like subprocess calls)
 - Cover both success and failure cases
@@ -87,6 +92,7 @@ Write tests for new features and bug fixes. Tests should:
 ### Semantic Versioning
 
 We use semantic versioning (semver) for releases:
+
 - **Major** (x.0.0): Breaking changes
 - **Minor** (x.y.0): New features, backward compatible
 - **Patch** (x.y.z): Bug fixes, backward compatible
@@ -94,11 +100,13 @@ We use semantic versioning (semver) for releases:
 ### Creating a Release
 
 1. Ensure all tests pass:
+
    ```bash
    make test
    ```
 
-2. Update version and create release:
+1. Update version and create release:
+
    ```bash
    ./scripts/release.sh 1.2.3
    # or
@@ -106,6 +114,7 @@ We use semantic versioning (semver) for releases:
    ```
 
 This will:
+
 - Run tests to ensure quality
 - Create a git tag (e.g., `v1.2.3`)
 - Push the tag to GitHub
@@ -118,13 +127,15 @@ This will:
 ### What Happens During Release
 
 1. **GitHub Actions CI/CD**:
+
    - Tests run on Ubuntu, Windows, and macOS
    - Python 3.10, 3.11, and 3.12 are tested
    - Binaries are built for all platforms
    - Package is published to PyPI
    - GitHub release is created with artifacts
 
-2. **Artifacts Created**:
+1. **Artifacts Created**:
+
    - Python wheel for PyPI
    - Linux binary (`vid2captionsai-linux-x64`)
    - Windows binary (`vid2captionsai-windows-x64.exe`)
@@ -141,6 +152,7 @@ The project uses `setuptools-scm` for automatic versioning based on git tags:
 ### Version Information
 
 Check the current version:
+
 ```bash
 python -c "import vid2captionsai; print(vid2captionsai.__version__)"
 ```
@@ -152,12 +164,13 @@ python -c "import vid2captionsai; print(vid2captionsai.__version__)"
 We use GitHub Actions for CI/CD with multiple workflows:
 
 1. **Testing**: Runs on every push and PR
-2. **Building**: Creates packages and binaries
-3. **Release**: Publishes on git tags
+1. **Building**: Creates packages and binaries
+1. **Release**: Publishes on git tags
 
 ### Local Testing
 
 Before pushing, run:
+
 ```bash
 make test
 make lint
@@ -181,6 +194,7 @@ make binary
 ### Cross-Platform Builds
 
 GitHub Actions automatically builds binaries for:
+
 - Linux (x86_64)
 - Windows (x86_64)
 - macOS (x86_64)
